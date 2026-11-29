@@ -112,7 +112,8 @@ dimensoes:
     termos: [esocial, s-2210, s-2220, s-2240, excel, pacote office, word, power bi, indicadores,
              relatorios, relatórios, soc, sistema soc, registro profissional, registro no mte,
              registro mte, cnh]
-    tem: [excel, pacote office, word, relatorios, relatórios]
+    tem: [excel, pacote office, word, relatorios, relatórios, registro profissional, registro no mte,
+          registro mte, cnh]
 
 alertas:
   - termos: [experiencia minima, experiência mínima, experiencia comprovada, experiência comprovada,
@@ -132,9 +133,9 @@ alertas:
     aviso: "É estágio: só serve se ele ainda puder estagiar"
     peso: 15
     so_titulo: true
-  - termos: [cnh, carteira de habilitacao, carteira de habilitação, veiculo proprio, veículo próprio]
-    aviso: "Pede CNH ou carro (confirmar se ele tem)"
-    peso: 4
+  - termos: [veiculo proprio, veículo próprio, carro proprio, carro próprio]
+    aviso: "Pede carro próprio (ele tem CNH; confirmar se tem carro)"
+    peso: 3
   - termos: [disponibilidade para viagens, viagens frequentes]
     aviso: "Pede disponibilidade para viagens"
     peso: 3
@@ -149,9 +150,12 @@ bonus:
              nao e necessario experiencia, não é necessário experiência]
     motivo: "Aceita recém-formado ou júnior"
     peso: 12
-  - termos: [registro no mte, registro mte, registro profissional]
-    motivo: "Pede registro profissional (confirmar se ele já tem)"
-    peso: 0
+  - termos: [registro no mte, registro mte, registro profissional, registro ativo]
+    motivo: "Pede registro no MTE: ele tem"
+    peso: 4
+  - termos: [cnh, carteira de habilitacao, carteira de habilitação]
+    motivo: "Pede CNH: ele tem"
+    peso: 3
 
 pesos:
   titulo: 40
