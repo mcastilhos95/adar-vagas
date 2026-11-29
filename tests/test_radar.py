@@ -76,7 +76,7 @@ def test_alexandre():
     eng = avaliar({**base, "titulo": "Engenheiro de Segurança do Trabalho Sênior",
                    "descricao": "experiência comprovada, PGR, LTCAT"}, ALEX)
     pat = avaliar({**base, "titulo": "Vigilante - Segurança Patrimonial", "descricao": ""}, ALEX)
-    assert tst["nota"] >= 75 and tst["foco"] and "nr 10" in tst["fortes"]
+    assert tst["nota"] >= 75 and tst["foco"] and "pgr" in tst["fortes"] and "nr 10" in tst["lacunas"]
     assert eng["nota"] < 50 and pat is None
 
 

@@ -1,6 +1,6 @@
-# Perfil PROVISÓRIO do Alexandre: técnico em segurança do trabalho, recém-formado.
-# O que está em "tem" é o conteúdo padrão do curso técnico. Confirmar com o currículo
-# dele e ajustar (tirar o que ele não viu, subir o nível do que ele domina, incluir projetos).
+# Perfil do Alexandre, baseado no currículo (Técnico em Segurança do Trabalho, Fundatec 2026).
+# "tem" = só o que está no currículo ou foi confirmado (registro no MTE, CNH).
+# Conteúdo do curso que não está no currículo aparece como lacuna: se ele domina, incluir aqui E no currículo.
 
 id: alexandre
 nome: Alexandre Foragi Castilhos
@@ -58,62 +58,66 @@ titulos:
     - meio ambiente
     - qualidade
 
-# nivel = 0 a 5. Recém-formado: conteúdo do curso, sem prática ainda.
+# nivel = 0 a 5. Recém-formado: forte no que fez no curso e no Projeto Integrador (PGR).
 dimensoes:
   NRs:
-    nivel: 3
+    nivel: 4
     termos: [nr, nrs, normas regulamentadoras, nr 1, nr 4, nr 5, nr 6, nr 7, nr 9, nr 10, nr 11,
-             nr 12, nr 15, nr 16, nr 17, nr 18, nr 20, nr 23, nr 24, nr 26, nr 33, nr 35, legislacao,
-             legislação]
-    tem: [nr, nrs, normas regulamentadoras, nr 1, nr 4, nr 5, nr 6, nr 7, nr 9, nr 10, nr 11,
-          nr 12, nr 15, nr 16, nr 17, nr 18, nr 20, nr 23, nr 24, nr 26, nr 33, nr 35, legislacao,
-          legislação]
-  Programas:
-    nivel: 2
-    termos: [pgr, gro, inventario de riscos, inventário de riscos, plano de acao, plano de ação,
-             pcmso, ltcat, ppp, aet, analise ergonomica, análise ergonômica, ppci, mapa de risco,
-             mapa de riscos, apr, analise preliminar de risco, análise preliminar de risco,
-             permissao de trabalho, permissão de trabalho, pt, ordem de servico, ordem de serviço,
-             laudo, laudos, insalubridade, periculosidade]
-    tem: [pgr, gro, inventario de riscos, inventário de riscos, pcmso, ltcat, ppp, mapa de risco,
-          mapa de riscos, apr, analise preliminar de risco, análise preliminar de risco,
-          permissao de trabalho, permissão de trabalho, ordem de servico, ordem de serviço,
-          insalubridade, periculosidade]
-  EPI e Inspeção:
+             nr 12, nr 15, nr 16, nr 17, nr 18, nr 20, nr 23, nr 24, nr 26, nr 32, nr 33, nr 35,
+             legislacao, legislação]
+    tem: [nr, nrs, normas regulamentadoras, nr 1, nr 17, nr 23, nr 26, nr 32]
+  Riscos/PGR:
+    nivel: 4
+    termos: [gro, pgr, gerenciamento de riscos, inventario de riscos, inventário de riscos, apr,
+             analise preliminar de risco, análise preliminar de risco, analise de risco, análise de risco,
+             riscos ocupacionais, identificacao de riscos, identificação de riscos, plano de acao,
+             plano de ação, medidas preventivas, medidas de controle, pcmso, ltcat, ppp, laudo, laudos,
+             insalubridade, periculosidade, mapa de risco, mapa de riscos, permissao de trabalho,
+             permissão de trabalho, ordem de servico, ordem de serviço]
+    tem: [gro, pgr, gerenciamento de riscos, inventario de riscos, inventário de riscos, apr,
+          analise preliminar de risco, análise preliminar de risco, analise de risco, análise de risco,
+          riscos ocupacionais, identificacao de riscos, identificação de riscos, plano de acao,
+          plano de ação, medidas preventivas, medidas de controle]
+  Inspeções:
+    nivel: 4
+    termos: [inspecao, inspeção, inspecoes, inspeções, inspecoes de seguranca, inspeções de segurança,
+             rondas, vistoria, vistorias, checklist, check list, auditoria, auditorias,
+             nao conformidade, não conformidade, ocorrencias, ocorrências, registro de ocorrencias,
+             registro de ocorrências, controle de acesso, epi, epis, epc, epcs, ficha de epi]
+    tem: [inspecao, inspeção, inspecoes, inspeções, inspecoes de seguranca, inspeções de segurança,
+          rondas, vistoria, vistorias, ocorrencias, ocorrências, registro de ocorrencias,
+          registro de ocorrências, controle de acesso]
+  Incêndio:
     nivel: 3
-    termos: [epi, epis, epc, epcs, ficha de epi, certificado de aprovacao, certificado de aprovação,
-             inspecao, inspeção, inspecoes, inspeções, checklist, check list, vistoria, auditoria,
-             auditorias, nao conformidade, não conformidade, nao conformidades, não conformidades,
-             extintores, sinalizacao, sinalização]
-    tem: [epi, epis, epc, epcs, ficha de epi, certificado de aprovacao, certificado de aprovação,
-          inspecao, inspeção, inspecoes, inspeções, checklist, check list, vistoria,
-          extintores, sinalizacao, sinalização]
-  Treinamentos:
+    termos: [protecao contra incendio, proteção contra incêndio, prevencao de incendio,
+             prevenção de incêndio, combate a incendio, combate a incêndio, incendio, incêndio,
+             extintores, brigada, brigada de incendio, brigada de incêndio, plano de emergencia,
+             plano de emergência, ppci, primeiros socorros, sinalizacao, sinalização,
+             sinalizacao de seguranca, sinalização de segurança, emergencia, emergência]
+    tem: [protecao contra incendio, proteção contra incêndio, prevencao de incendio,
+          prevenção de incêndio, incendio, incêndio, sinalizacao, sinalização,
+          sinalizacao de seguranca, sinalização de segurança]
+  Ergonomia/Saúde:
     nivel: 3
-    termos: [cipa, cipat, dds, dialogo diario de seguranca, diálogo diário de segurança, sipat,
-             treinamento, treinamentos, integracao, integração, brigada, brigada de incendio,
-             brigada de incêndio, primeiros socorros, palestras, campanhas]
-    tem: [cipa, cipat, dds, dialogo diario de seguranca, diálogo diário de segurança, sipat,
-          treinamento, treinamentos, integracao, integração, brigada, brigada de incendio,
-          brigada de incêndio, primeiros socorros, palestras, campanhas]
-  Acidentes:
-    nivel: 2
-    termos: [acidente, acidentes, investigacao de acidentes, investigação de acidentes,
-             analise de acidentes, análise de acidentes, cat, arvore de causas, árvore de causas,
-             incidentes, higiene ocupacional, avaliacao ambiental, avaliação ambiental,
-             avaliacoes quantitativas, avaliações quantitativas, ruido, ruído, dosimetria,
-             dosimetro, dosímetro, calor, agentes quimicos, agentes químicos, ergonomia]
-    tem: [acidente, acidentes, investigacao de acidentes, investigação de acidentes,
-          analise de acidentes, análise de acidentes, cat, arvore de causas, árvore de causas,
-          incidentes, higiene ocupacional, ruido, ruído, calor, agentes quimicos, agentes químicos,
-          ergonomia]
+    termos: [ergonomia, aet, analise ergonomica, análise ergonômica, servicos de saude,
+             serviços de saúde, hospital, hospitalar, ambiente hospitalar, saude ocupacional,
+             saúde ocupacional, higiene ocupacional, ruido, ruído, dosimetria, agentes quimicos,
+             agentes químicos, agentes biologicos, agentes biológicos]
+    tem: [ergonomia, servicos de saude, serviços de saúde, hospital, hospitalar, ambiente hospitalar]
+  Equipe:
+    nivel: 3
+    termos: [lideranca, liderança, lideranca de equipes, liderança de equipes, orientacao, orientação,
+             equipe, equipes, comunicacao, comunicação, treinamento, treinamentos, integracao,
+             integração, dds, dialogo diario de seguranca, diálogo diário de segurança, cipa, sipat,
+             palestras, campanhas]
+    tem: [lideranca, liderança, lideranca de equipes, liderança de equipes, orientacao, orientação,
+          equipe, equipes, comunicacao, comunicação]
   Sistemas:
-    nivel: 2
+    nivel: 1
     termos: [esocial, s-2210, s-2220, s-2240, excel, pacote office, word, power bi, indicadores,
              relatorios, relatórios, soc, sistema soc, registro profissional, registro no mte,
              registro mte, cnh]
-    tem: [excel, pacote office, word, relatorios, relatórios, registro profissional, registro no mte,
-          registro mte, cnh]
+    tem: [registro profissional, registro no mte, registro mte, cnh]
 
 alertas:
   - termos: [experiencia minima, experiência mínima, experiencia comprovada, experiência comprovada,
@@ -150,6 +154,12 @@ bonus:
              nao e necessario experiencia, não é necessário experiência]
     motivo: "Aceita recém-formado ou júnior"
     peso: 12
+  - termos: [hospital, hospitalar, nr 32, servicos de saude, serviços de saúde]
+    motivo: "Área hospitalar: NR-32 no curso e anos em hospital (Santa Casa, Mãe de Deus)"
+    peso: 6
+  - termos: [seguranca patrimonial, segurança patrimonial, controle de acesso, rondas]
+    motivo: "Valoriza a experiência dele em segurança patrimonial"
+    peso: 4
   - termos: [registro no mte, registro mte, registro profissional, registro ativo]
     motivo: "Pede registro no MTE: ele tem"
     peso: 4
@@ -166,8 +176,7 @@ pesos:
 tetos: {fora: 40, na_descricao: 58, secundario: 66, secundario_ctx: 66}
 
 ignorar_titulo: [medico, médico, enfermeiro do trabalho, enfermeira do trabalho, vendedor,
-                 vendedora, representante comercial, motorista, seguranca patrimonial,
-                 segurança patrimonial, vigilante, porteiro, seguranca da informacao,
+                 vendedora, representante comercial, motorista, vigilante, porteiro, seguranca da informacao,
                  segurança da informação, ciberseguranca, cibersegurança, desenvolvedor,
                  jovem aprendiz, aprendiz, professor, instrutor de autoescola]
 
