@@ -1,0 +1,202 @@
+# Perfil PROVISÓRIO do Alexandre: técnico em segurança do trabalho, recém-formado.
+# O que está em "tem" é o conteúdo padrão do curso técnico. Confirmar com o currículo
+# dele e ajustar (tirar o que ele não viu, subir o nível do que ele domina, incluir projetos).
+
+id: alexandre
+nome: Alexandre Foragi Castilhos
+subtitulo: Técnico em Segurança do Trabalho, primeira vaga, Porto Alegre e região
+descricao_foco: vagas de técnico em segurança do trabalho e SST
+telegram_chat_env: TELEGRAM_CHAT_ID_ALEXANDRE   # se não existir, usa TELEGRAM_CHAT_ID
+
+trilhas:
+  alvo: Segurança do Trabalho
+  secundario: SMS/Qualidade/Brigada
+
+buscas:
+  principais:
+    - técnico de segurança do trabalho
+    - técnico em segurança do trabalho
+    - técnico de segurança do trabalho júnior
+    - segurança do trabalho
+    - auxiliar de segurança do trabalho
+    - assistente de segurança do trabalho
+    - SESMT
+  secundarias:
+    - técnico SMS
+    - assistente QSMS
+    - HSE
+    - brigadista
+    - inspetor de segurança
+
+locais:
+  ideal: [porto alegre]
+  aceito: [canoas, gravataí, gravatai, cachoeirinha, alvorada, viamão, viamao,
+           esteio, sapucaia do sul, são leopoldo, sao leopoldo, novo hamburgo,
+           guaíba, guaiba, eldorado do sul, nova santa rita, triunfo, montenegro,
+           região metropolitana]
+  remoto_ok: false
+
+titulos:
+  alvo:
+    - seguranca do trabalho
+    - seguranca no trabalho
+    - tecnico de seguranca
+    - tecnico em seguranca
+    - tst
+    - sesmt
+    - sst
+    - saude e seguranca
+    - seguranca ocupacional
+  secundario:
+    - sms
+    - qsms
+    - hse
+    - ehs
+    - brigadista
+    - bombeiro civil
+    - inspetor de seguranca
+    - meio ambiente
+    - qualidade
+
+# nivel = 0 a 5. Recém-formado: conteúdo do curso, sem prática ainda.
+dimensoes:
+  NRs:
+    nivel: 3
+    termos: [nr, nrs, normas regulamentadoras, nr 1, nr 4, nr 5, nr 6, nr 7, nr 9, nr 10, nr 11,
+             nr 12, nr 15, nr 16, nr 17, nr 18, nr 20, nr 23, nr 24, nr 26, nr 33, nr 35, legislacao,
+             legislação]
+    tem: [nr, nrs, normas regulamentadoras, nr 1, nr 4, nr 5, nr 6, nr 7, nr 9, nr 10, nr 11,
+          nr 12, nr 15, nr 16, nr 17, nr 18, nr 20, nr 23, nr 24, nr 26, nr 33, nr 35, legislacao,
+          legislação]
+  Programas:
+    nivel: 2
+    termos: [pgr, gro, inventario de riscos, inventário de riscos, plano de acao, plano de ação,
+             pcmso, ltcat, ppp, aet, analise ergonomica, análise ergonômica, ppci, mapa de risco,
+             mapa de riscos, apr, analise preliminar de risco, análise preliminar de risco,
+             permissao de trabalho, permissão de trabalho, pt, ordem de servico, ordem de serviço,
+             laudo, laudos, insalubridade, periculosidade]
+    tem: [pgr, gro, inventario de riscos, inventário de riscos, pcmso, ltcat, ppp, mapa de risco,
+          mapa de riscos, apr, analise preliminar de risco, análise preliminar de risco,
+          permissao de trabalho, permissão de trabalho, ordem de servico, ordem de serviço,
+          insalubridade, periculosidade]
+  EPI e Inspeção:
+    nivel: 3
+    termos: [epi, epis, epc, epcs, ficha de epi, certificado de aprovacao, certificado de aprovação,
+             inspecao, inspeção, inspecoes, inspeções, checklist, check list, vistoria, auditoria,
+             auditorias, nao conformidade, não conformidade, nao conformidades, não conformidades,
+             extintores, sinalizacao, sinalização]
+    tem: [epi, epis, epc, epcs, ficha de epi, certificado de aprovacao, certificado de aprovação,
+          inspecao, inspeção, inspecoes, inspeções, checklist, check list, vistoria,
+          extintores, sinalizacao, sinalização]
+  Treinamentos:
+    nivel: 3
+    termos: [cipa, cipat, dds, dialogo diario de seguranca, diálogo diário de segurança, sipat,
+             treinamento, treinamentos, integracao, integração, brigada, brigada de incendio,
+             brigada de incêndio, primeiros socorros, palestras, campanhas]
+    tem: [cipa, cipat, dds, dialogo diario de seguranca, diálogo diário de segurança, sipat,
+          treinamento, treinamentos, integracao, integração, brigada, brigada de incendio,
+          brigada de incêndio, primeiros socorros, palestras, campanhas]
+  Acidentes:
+    nivel: 2
+    termos: [acidente, acidentes, investigacao de acidentes, investigação de acidentes,
+             analise de acidentes, análise de acidentes, cat, arvore de causas, árvore de causas,
+             incidentes, higiene ocupacional, avaliacao ambiental, avaliação ambiental,
+             avaliacoes quantitativas, avaliações quantitativas, ruido, ruído, dosimetria,
+             dosimetro, dosímetro, calor, agentes quimicos, agentes químicos, ergonomia]
+    tem: [acidente, acidentes, investigacao de acidentes, investigação de acidentes,
+          analise de acidentes, análise de acidentes, cat, arvore de causas, árvore de causas,
+          incidentes, higiene ocupacional, ruido, ruído, calor, agentes quimicos, agentes químicos,
+          ergonomia]
+  Sistemas:
+    nivel: 2
+    termos: [esocial, s-2210, s-2220, s-2240, excel, pacote office, word, power bi, indicadores,
+             relatorios, relatórios, soc, sistema soc, registro profissional, registro no mte,
+             registro mte, cnh]
+    tem: [excel, pacote office, word, relatorios, relatórios]
+
+alertas:
+  - termos: [experiencia minima, experiência mínima, experiencia comprovada, experiência comprovada,
+             experiencia previa, experiência prévia, experiencia na funcao, experiência na função,
+             experiencia como tecnico, experiência como técnico]
+    aviso: "Pede experiência comprovada (ele é recém-formado). Vale tentar se o resto bate"
+    peso: 12
+  - termos: [engenheiro, engenheira, engenharia de seguranca, engenharia de segurança]
+    aviso: "Pode ser vaga de engenheiro de segurança"
+    peso: 25
+    so_titulo: true
+  - termos: [senior, sênior, pleno, coordenador, coordenadora, supervisor, supervisora, lider, líder, especialista]
+    aviso: "Cargo pleno, sênior ou de liderança"
+    peso: 18
+    so_titulo: true
+  - termos: [estagio, estágio, estagiario, estagiário, estagiaria, estagiária]
+    aviso: "É estágio: só serve se ele ainda puder estagiar"
+    peso: 15
+    so_titulo: true
+  - termos: [cnh, carteira de habilitacao, carteira de habilitação, veiculo proprio, veículo próprio]
+    aviso: "Pede CNH ou carro (confirmar se ele tem)"
+    peso: 4
+  - termos: [disponibilidade para viagens, viagens frequentes]
+    aviso: "Pede disponibilidade para viagens"
+    peso: 3
+  - termos: [pcd, pessoas com deficiencia, pessoas com deficiência, reabilitados]
+    aviso: "Vaga exclusiva ou preferencial para PcD"
+    peso: 30
+    so_titulo: true
+
+bonus:
+  - termos: [sem experiencia, sem experiência, primeiro emprego, recem formado, recém formado,
+             recem-formado, recém-formado, recem formados, recém formados, junior, júnior, jr,
+             nao e necessario experiencia, não é necessário experiência]
+    motivo: "Aceita recém-formado ou júnior"
+    peso: 12
+  - termos: [registro no mte, registro mte, registro profissional]
+    motivo: "Pede registro profissional (confirmar se ele já tem)"
+    peso: 0
+
+pesos:
+  titulo: 40
+  competencias: 25
+  local: 20
+  recencia: 15
+
+tetos: {fora: 40, na_descricao: 58, secundario: 66, secundario_ctx: 66}
+
+ignorar_titulo: [medico, médico, enfermeiro do trabalho, enfermeira do trabalho, vendedor,
+                 vendedora, representante comercial, motorista, seguranca patrimonial,
+                 segurança patrimonial, vigilante, porteiro, seguranca da informacao,
+                 segurança da informação, ciberseguranca, cibersegurança, desenvolvedor,
+                 jovem aprendiz, aprendiz, professor, instrutor de autoescola]
+
+nota_minima_alerta: 50
+
+mercado:
+  conhecimentos: [nr 1, nr 4, nr 5, nr 6, nr 7, nr 9, nr 10, nr 11, nr 12, nr 15, nr 16, nr 17,
+                  nr 18, nr 20, nr 23, nr 33, nr 35, pgr, gro, inventario de riscos, pcmso, ltcat,
+                  ppp, aet, ppci, apr, permissao de trabalho, ordem de servico, mapa de risco,
+                  cipa, sipat, dds, treinamentos, integracao, brigada de incendio,
+                  primeiros socorros, epi, epc, ficha de epi, inspecao, auditoria, nao conformidade,
+                  investigacao de acidentes, cat, arvore de causas, higiene ocupacional, dosimetria,
+                  ruido, ergonomia, esocial, indicadores, iso 45001, iso 14001, meio ambiente,
+                  residuos, licenciamento ambiental, espaco confinado, trabalho em altura,
+                  bloqueio e etiquetagem, loto, combate a incendio, plano de emergencia,
+                  plano de atendimento a emergencia, construcao civil, obras, industria]
+  sistemas: [excel, pacote office, word, power bi, soc, sistema soc, esocial, sap, totvs, protheus,
+             autocad]
+  escolaridade:
+    Técnico em Segurança: [tecnico em seguranca, técnico em segurança, curso tecnico, curso técnico]
+    Ensino médio: [ensino medio, ensino médio]
+    Superior cursando: [cursando, superior em andamento, graduacao em andamento, graduação em andamento]
+    Superior completo: [superior completo, ensino superior completo, graduacao completa, graduação completa]
+    Registro no MTE: [registro no mte, registro mte, registro profissional, registro ativo]
+  jornada:
+    Presencial: [presencial]
+    Escala 12x36: [12x36]
+    Turnos: [turno, turnos, revezamento]
+    Sábados: [sabado, sábado, sabados, sábados]
+    Noturno: [noturno]
+    Viagens: [viagens, viagem]
+    CNH: [cnh]
+  regime:
+    CLT / efetivo: [clt, efetivo, efetiva]
+    Temporário: [temporario, temporário, prazo determinado]
+    PJ: [pj, pessoa juridica, pessoa jurídica]

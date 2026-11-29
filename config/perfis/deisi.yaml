@@ -1,8 +1,15 @@
 # Perfil da candidata. Tudo que o robô usa para dar nota vem daqui.
 # Para adaptar a outra pessoa, troque este arquivo.
 
+id: deisi
 nome: Deisi Viviane Cadury Ferreira
-cidade_base: Porto Alegre
+subtitulo: Faturamento hospitalar e administrativo em Porto Alegre e região
+descricao_foco: vagas de faturamento e administrativo na saúde
+telegram_chat_env: TELEGRAM_CHAT_ID_DEISI   # se não existir, usa TELEGRAM_CHAT_ID
+
+trilhas:
+  alvo: Faturamento
+  secundario: Administrativo/RH
 
 # Termos de busca enviados para cada site
 buscas:
@@ -134,10 +141,19 @@ bonus:
     peso: 3
 
 # Faturamento só conta como "da área" se a vaga for de saúde
-contexto_saude: [hospital, hospitalar, clinica, clínica, clinico, clínico, laboratorio, laboratório,
+contexto:
+  termos: [hospital, hospitalar, clinica, clínica, clinico, clínico, laboratorio, laboratório,
                  operadora de saude, operadora de saúde, contas medicas, contas médicas, glosa, glosas,
                  paciente, pacientes, prontuario, prontuário, enfermagem, santa casa, faturamento hospitalar,
                  convenios medicos, convênios médicos, saude suplementar, saúde suplementar]
+  ignorar: [plano de saude, plano de saúde]
+  trilha_fora: Faturamento (fora da saúde)
+  aviso_fora: Faturamento comercial/fiscal, não hospitalar
+  penalidade: 12
+  bonus_secundario: Administrativo na área da saúde
+
+tetos: {fora: 40, na_descricao: 58, secundario: 64, secundario_ctx: 74, alvo_fora_ctx: 70}
+
 
 # Pesos da nota final (somam 100)
 pesos:

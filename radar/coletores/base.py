@@ -17,7 +17,8 @@ HEADERS = {
 def normalizar(txt: str) -> str:
     txt = unicodedata.normalize("NFKD", txt or "")
     txt = "".join(c for c in txt if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", txt.lower()).strip()
+    txt = re.sub(r"\s+", " ", txt.lower()).strip()
+    return re.sub(r"\bnrs?\s*-?\s*0*(\d{1,2})\b", r"nr \1", txt)
 
 
 @dataclass

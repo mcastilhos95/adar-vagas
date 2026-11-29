@@ -10,7 +10,9 @@ import yaml
 from radar.coletores import gupy, linkedin, vagas_com
 from radar.score import avaliar
 
-PERFIL = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/perfil.yaml").read_text())
+RAIZ = Path(__file__).resolve().parents[1]
+PERFIL = yaml.safe_load((RAIZ / "config/perfis/deisi.yaml").read_text())
+ALEX = yaml.safe_load((RAIZ / "config/perfis/alexandre.yaml").read_text())
 
 LI_HTML = """<li><div class="base-card" data-entity-urn="urn:li:jobPosting:4012345678">
 <a class="base-card__full-link" href="https://br.linkedin.com/jobs/view/faturista-4012345678?trk=x"></a>
@@ -64,6 +66,18 @@ def test_nota_ordem():
                     "descricao": "superior completo, liderança, enfermeiro"}, PERFIL)
     assert boa["nota"] > ruim["nota"] + 25
     assert avaliar({**base, "titulo": "Estágio em faturamento", "local": "", "descricao": ""}, PERFIL) is None
+
+
+def test_alexandre():
+    base = dict(fonte="LinkedIn", empresa="X", url="", remoto=False, tipo="", termo_busca="", extra={},
+                publicada_em="", local="Canoas, RS")
+    tst = avaliar({**base, "titulo": "Técnico de Segurança do Trabalho Jr",
+                   "descricao": "NR-10, NR 35, PGR, APR, DDS, inspeções e EPI. Recém-formados."}, ALEX)
+    eng = avaliar({**base, "titulo": "Engenheiro de Segurança do Trabalho Sênior",
+                   "descricao": "experiência comprovada, PGR, LTCAT"}, ALEX)
+    pat = avaliar({**base, "titulo": "Vigilante - Segurança Patrimonial", "descricao": ""}, ALEX)
+    assert tst["nota"] >= 75 and tst["foco"] and "nr 10" in tst["fortes"]
+    assert eng["nota"] < 50 and pat is None
 
 
 if __name__ == "__main__":

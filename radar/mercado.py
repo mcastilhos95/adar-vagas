@@ -69,8 +69,7 @@ def analisar(vagas_db: list[dict], perfil: dict) -> dict:
     vagas = []
     for v in vagas_db:
         av = json.loads(v["avaliacao"])
-        foco = av["trilha"].startswith("Faturamento") or (
-            av["trilha"] == "Administrativo/RH" and "Administrativo na área da saúde" in av["bonus"])
+        foco = av.get("foco", False)
         vagas.append({**v, "av": av, "foco": foco,
                       "txt": normalizar(f"{v['titulo']} {v['descricao'] or ''}")})
 
@@ -154,7 +153,7 @@ def analisar(vagas_db: list[dict], perfil: dict) -> dict:
 
     return {
         "total_vagas": len(vagas), "base": len(base),
-        "base_descricao": "vagas de faturamento e administrativo na saúde" if base is foco
+        "base_descricao": perfil.get("descricao_foco", "vagas do foco principal") if base is foco
                           else "todas as vagas com descrição (poucas vagas do foco ainda)",
         "conhecimentos": conhec[:25], "sistemas": sistemas[:12],
         "escolaridade": _contar_grupos(textos, m["escolaridade"]),

@@ -48,13 +48,13 @@
 <body>
 <header>
   <h1>🔎 Radar de Vagas | __NOME__</h1>
-  <nav style="display:flex;gap:8px;margin:12px 0 4px"><a style="padding:7px 14px;border-radius:20px;background:var(--acc);color:#fff;text-decoration:none;font-size:14px" href="index.html">Vagas</a><a style="padding:7px 14px;border-radius:20px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)" href="mercado.html">O que o mercado pede</a></nav>
-  <div class="sub">Faturamento hospitalar e administrativo em Porto Alegre e região. Atualizado em <span id="atualizado"></span></div>
+  <nav style="display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap"><a style="padding:7px 14px;border-radius:20px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)" href="../index.html">← Todos</a><a style="padding:7px 14px;border-radius:20px;background:var(--acc);color:#fff;text-decoration:none;font-size:14px" href="index.html">Vagas</a><a style="padding:7px 14px;border-radius:20px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)" href="mercado.html">O que o mercado pede</a></nav>
+  <div class="sub">__SUB__. Atualizado em <span id="atualizado"></span></div>
 </header>
 <main>
   <div class="kpis" id="kpis"></div>
   <div class="grid2">
-    <div class="box"><h2>O que o mercado pede x o que ela tem</h2><canvas id="radarGeral" height="260"></canvas></div>
+    <div class="box"><h2>O que o mercado pede x o que __NOME__ tem</h2><canvas id="radarGeral" height="260"></canvas></div>
     <div class="box"><h2>Lacunas mais pedidas nas vagas boas</h2><div id="gaps"></div>
       <h2 style="margin-top:14px">Vagas por site</h2><canvas id="fontes" height="130"></canvas></div>
   </div>
@@ -77,7 +77,7 @@ const vagas = DADOS.vagas;
 document.getElementById('atualizado').textContent = new Date(DADOS.gerado_em).toLocaleString('pt-BR');
 
 // status salvo no aparelho
-const LS = 'radar_status_v1';
+const LS = 'radar_status_v1___ID__';
 let status = {}; try { status = JSON.parse(localStorage.getItem(LS) || '{}'); } catch(e) {}
 const salvarStatus = () => { try { localStorage.setItem(LS, JSON.stringify(status)); } catch(e) {} };
 
@@ -105,16 +105,16 @@ const base = boas.length ? boas : vagas;
 const dims = (vagas[0]?.av.radar || []).map(r => r.dimensao);
 const cor = getComputedStyle(document.documentElement);
 const corAcc = cor.getPropertyValue('--acc').trim(), corPos = '#d26a1b';
-const radarCfg = (labels, deisi, vaga, legenda = true) => ({
+const radarCfg = (labels, pessoa, vaga, legenda = true) => ({
   type: 'radar',
   data: { labels, datasets: [
-    { label: 'Deisi', data: deisi, borderColor: corAcc, backgroundColor: corAcc + '33', pointRadius: 2 },
+    { label: '__NOME__', data: pessoa, borderColor: corAcc, backgroundColor: corAcc + '33', pointRadius: 2 },
     { label: 'Vaga pede', data: vaga, borderColor: corPos, backgroundColor: corPos + '22', pointRadius: 2 } ] },
   options: { plugins: { legend: { display: legenda } }, scales: { r: { min: 0, max: 5, ticks: { stepSize: 1, display: false },
     pointLabels: { font: { size: 11 } } } } }
 });
 if (dims.length) new Chart(radarGeral, radarCfg(dims,
-  dims.map((d, i) => vagas[0].av.radar[i].deisi),
+  dims.map((d, i) => vagas[0].av.radar[i].pessoa),
   dims.map((d, i) => +(base.reduce((a, v) => a + v.av.radar[i].vaga, 0) / Math.max(1, base.length)).toFixed(2))));
 
 // lacunas
@@ -179,7 +179,7 @@ function render() {
     if (!d.open || d.dataset.ok) return; d.dataset.ok = 1;
     const v = vagas.find(x => x.id === d.closest('.vaga').dataset.id);
     minis.push(new Chart(d.querySelector('.mini'), radarCfg(v.av.radar.map(r => r.dimensao),
-      v.av.radar.map(r => r.deisi), v.av.radar.map(r => r.vaga), false)));
+      v.av.radar.map(r => r.pessoa), v.av.radar.map(r => r.vaga), false)));
   }));
   lista.querySelectorAll('button[data-s]').forEach(b => b.onclick = () => {
     const id = b.closest('.vaga').dataset.id, s = b.dataset.s;

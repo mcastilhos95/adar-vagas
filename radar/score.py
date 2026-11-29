@@ -69,15 +69,18 @@ def avaliar(vaga: dict, perfil: dict) -> dict | None:
     if any(_tem(titulo, t) for t in perfil.get("ignorar_titulo", [])):
         return None
 
-    # 1) Título
+    # 1) Título (nomes das trilhas vêm do perfil)
+    nomes = perfil.get("trilhas", {})
+    t_alvo = nomes.get("alvo", "Foco principal")
+    t_sec = nomes.get("secundario", "Plano B")
     alvo = any(_tem(titulo, t) for t in perfil["titulos"]["alvo"])
-    sec = any(_tem(titulo, t) for t in perfil["titulos"]["secundario"])
+    sec = any(_tem(titulo, t) for t in perfil["titulos"].get("secundario", []))
     if alvo:
-        n_titulo, trilha = 100, "Faturamento"
+        n_titulo, trilha = 100, t_alvo
     elif sec:
-        n_titulo, trilha = 45, "Administrativo/RH"
+        n_titulo, trilha = 45, t_sec
     elif any(_tem(texto, t) for t in perfil["titulos"]["alvo"]):
-        n_titulo, trilha = 35, "Faturamento (na descrição)"
+        n_titulo, trilha = 35, f"{t_alvo} (na descrição)"
     else:
         n_titulo, trilha = 0, "Fora do foco"
 
@@ -91,7 +94,7 @@ def avaliar(vaga: dict, perfil: dict) -> dict | None:
         atendidos = [t for t in pedidos if t in tem]
         faltam = [t for t in pedidos if t not in tem]
         demanda = 0 if not pedidos else min(5, 1 + len(pedidos))
-        radar.append({"dimensao": nome, "vaga": demanda, "deisi": d["nivel"]})
+        radar.append({"dimensao": nome, "vaga": demanda, "pessoa": d["nivel"]})
         pedidos_total += len(pedidos)
         atendidos_total += len(atendidos)
         if demanda:
@@ -117,17 +120,22 @@ def avaliar(vaga: dict, perfil: dict) -> dict | None:
     nota = (n_titulo * p["titulo"] + n_comp * p["competencias"]
             + n_local * p["local"] + n_rec * p["recencia"]) / 100
 
-    bonus = []
-    # benefício "plano de saúde" não conta; olha título, empresa e descrição
-    txt_saude = normalizar(f"{vaga.get('empresa', '')} {texto}").replace("plano de saude", "")
-    saude = any(_tem(txt_saude, t) for t in perfil.get("contexto_saude", []))
-    if trilha == "Faturamento" and not saude:
-        trilha = "Faturamento (fora da saúde)"
-        nota -= 12
-        alertas_ctx = ["Faturamento comercial/fiscal, não hospitalar"]
-    else:
-        alertas_ctx = []
-    alertas = list(alertas_ctx)
+    bonus, alertas = [], []
+    # Contexto do setor (ex.: saúde). O benefício "plano de saúde" não conta.
+    ctx = perfil.get("contexto")
+    no_ctx = True
+    if ctx:
+        txt_ctx = normalizar(f"{vaga.get('empresa', '')} {texto}")
+        for ign in ctx.get("ignorar", []):
+            txt_ctx = txt_ctx.replace(normalizar(ign), "")
+        no_ctx = any(_tem(txt_ctx, t) for t in ctx["termos"])
+        if trilha == t_alvo and not no_ctx:
+            trilha = ctx["trilha_fora"]
+            nota -= ctx.get("penalidade", 12)
+            alertas.append(ctx["aviso_fora"])
+        if trilha == t_sec and no_ctx and ctx.get("bonus_secundario"):
+            bonus.append(ctx["bonus_secundario"])
+
     for a in perfil.get("alertas", []):
         alvo_txt = titulo if a.get("so_titulo") else texto
         if any(_tem(alvo_txt, t) for t in a["termos"]):
@@ -138,13 +146,16 @@ def avaliar(vaga: dict, perfil: dict) -> dict | None:
             nota += b["peso"]
             bonus.append(b["motivo"])
 
-    # Tetos: o foco é faturamento hospitalar, o resto nunca passa na frente
-    tetos = {"Fora do foco": 40, "Faturamento (na descrição)": 58,
-             "Administrativo/RH": 74 if saude else 64, "Faturamento (fora da saúde)": 70}
-    if trilha == "Administrativo/RH" and saude:
-        bonus.append("Administrativo na área da saúde")
+    # Tetos: o foco principal sempre fica na frente do resto
+    tet = perfil.get("tetos", {})
+    tetos = {"Fora do foco": tet.get("fora", 40),
+             f"{t_alvo} (na descrição)": tet.get("na_descricao", 58),
+             t_sec: tet.get("secundario_ctx", 74) if no_ctx else tet.get("secundario", 64)}
+    if ctx:
+        tetos[ctx["trilha_fora"]] = tet.get("alvo_fora_ctx", 70)
     if trilha in tetos:
         nota = min(nota, tetos[trilha])
+    foco = trilha == t_alvo or (trilha == t_sec and no_ctx and bool(ctx))
     nota = round(max(0, min(100, nota)))
 
     faixa = ("Excelente" if nota >= 75 else "Boa" if nota >= 60
@@ -154,6 +165,7 @@ def avaliar(vaga: dict, perfil: dict) -> dict | None:
         "nota": nota,
         "faixa": faixa,
         "trilha": trilha,
+        "foco": foco,
         "componentes": {"titulo": round(n_titulo), "competencias": round(n_comp),
                         "local": n_local, "recencia": n_rec},
         "cobertura": None if cobertura is None else round(100 * cobertura),

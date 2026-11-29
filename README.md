@@ -42,7 +42,7 @@ python main.py --sem-alerta          # coleta de verdade
 
 ## Ajustar
 
-Tudo fica em `config/perfil.yaml`:
+Tudo fica em `config/perfis/<pessoa>.yaml`:
 - `buscas`: termos pesquisados em cada site
 - `locais`: cidades aceitas
 - `dimensoes`: nível dela (0 a 5) e termos que ela tem. **Se ela aprender algo novo (ex.: TISS, MV), coloque em `tem` e suba o nível.**

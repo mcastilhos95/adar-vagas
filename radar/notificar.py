@@ -14,15 +14,17 @@ def _linha(v, aval):
             f"   {v['url']}")
 
 
-def montar_mensagem(itens, link_painel=""):
-    topo = f"🔎 <b>Radar de Vagas</b>: {len(itens)} vaga(s) nova(s) compatível(is)\n\n"
+def montar_mensagem(itens, link_painel="", nome=""):
+    quem = f" | {nome}" if nome else ""
+    topo = f"🔎 <b>Radar de Vagas{quem}</b>: {len(itens)} vaga(s) nova(s) compatível(is)\n\n"
     corpo = "\n\n".join(_linha(v, a) for v, a in itens[:15])
     rodape = f"\n\n📊 Painel completo: {link_painel}" if link_painel else ""
     return topo + corpo + rodape
 
 
-def telegram(texto):
-    token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+def telegram(texto, chat_env=None):
+    token = os.getenv("TELEGRAM_TOKEN")
+    chat = (os.getenv(chat_env) if chat_env else None) or os.getenv("TELEGRAM_CHAT_ID")
     if not (token and chat):
         return False
     for chat_id in chat.split(","):

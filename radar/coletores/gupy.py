@@ -5,11 +5,30 @@ from html import unescape
 
 from .base import Vaga, get
 
-API = "https://portal.api.gupy.io/api/v1/jobs"
+# A Gupy troca o endereço de tempos em tempos. Tenta o mais novo primeiro.
+APIS = [
+    "https://portal.gupy.io/api/job-search/jobs",
+    "https://employability-portal.gupy.io/api/v1/jobs",
+    "https://portal.api.gupy.io/api/v1/jobs",
+]
+_api_ok = None
 
 
 def _limpar_html(html: str) -> str:
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", html or ""))).strip()
+
+
+def _get_json(params):
+    global _api_ok
+    erros = []
+    for api in ([_api_ok] if _api_ok else []) + [a for a in APIS if a != _api_ok]:
+        try:
+            js = get(api, params=params, tentativas=2).json()
+            _api_ok = api
+            return js
+        except Exception as e:
+            erros.append(f"{api}: {e}")
+    raise RuntimeError(" | ".join(erros)[:400])
 
 
 def _buscar(termo, offset, estado):
@@ -17,12 +36,12 @@ def _buscar(termo, offset, estado):
     if estado:
         params["state"] = estado
     try:
-        return get(API, params=params).json()
+        return _get_json(params)
     except Exception:
         if not estado:
             raise
         params.pop("state")          # se o filtro de estado não for aceito, busca sem ele
-        return get(API, params=params).json()
+        return _get_json(params)
 
 
 def coletar(termo: str, paginas: int = 3, estado: str = "Rio Grande do Sul") -> list[Vaga]:
